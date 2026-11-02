@@ -1,0 +1,40 @@
+name: DealBite Demo CI
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      result:
+        description: Kết quả muốn thử
+        type: choice
+        required: true
+        default: success
+        options:
+          - success
+          - failure
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Bắt đầu
+        run: echo "Bắt đầu CI demo cho DealBite-MVP"
+
+      - name: Chờ để quan sát trạng thái đang chạy
+        run: sleep 45
+
+      - name: Tạo kết quả demo
+        env:
+          DEMO_RESULT: ${{ inputs.result }}
+        run: |
+          if [ "$DEMO_RESULT" = "failure" ]; then
+            echo "::error::Lỗi demo có chủ đích để kiểm tra Vista."
+            exit 1
+          fi
+
+          echo "CI demo thành công."
